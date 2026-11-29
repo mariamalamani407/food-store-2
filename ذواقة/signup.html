@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>إنشاء حساب | متجر ذوّاقة</title>
+   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header>
+      <h1><i class="fa fa-cutlery" aria-hidden="true"></i> متجر ذوّاقة</h1>
+      <nav>
+         <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">الأطعمة</a></li>
+            <li><a href="signup.html" class="active">انضم إلينا</a></li>
+         </ul>
+      </nav>
+   </header>
+
+   <main>
+      <h2 class="section-title">انضم إلى عائلة ذوّاقة</h2>
+
+      <section class="signup-container">
+         <div class="plan-side">
+            <h3>اختر باقة العضوية</h3>
+            <p>استمتع بتوصيل مجاني وخصومات حصرية على وجباتك المفضلة.</p>
+
+            <div class="plan-option">
+               <label for="free">عضوية مجانية</label>
+               <input type="radio" id="free" name="plan" checked>
+            </div>
+
+            <div class="plan-option">
+               <label for="student">باقة الطلاب (خصم 20%)</label>
+               <input type="radio" id="student" name="plan">
+            </div>
+
+            <div class="plan-option">
+               <label for="vip">باقة العائلة VIP</label>
+               <input type="radio" id="vip" name="plan">
+            </div>
+         </div>
+
+         <div class="form-side">
+            <h3>بيانات الحساب الجديد</h3>
+            <form action="#" method="post">
+               <label for="fullname">الاسم الكامل:</label>
+               <input type="text" id="fullname" name="fullname" placeholder="مثال: سارة أحمد" required minlength="3">
+
+               <label for="email">البريد الإلكتروني:</label>
+               <input type="email" id="email" name="email" placeholder="name@example.com" required>
+
+               <label for="phone">رقم الهاتف (10 أرقام):</label>
+               <input type="tel" id="phone" name="phone" placeholder="0912345678" pattern="[0-9]{10}" title="يرجى إدخال 10 أرقام صحيحة" required>
+
+               <label for="fav-food">صنف الطعام المفضل لديك:</label>
+               <select id="fav-food" name="fav-food">
+                  <option value="healthy">أطعمة صحية وسلطات</option>
+                  <option value="fast">وجبات سريعة وبرغر</option>
+                  <option value="bakery">مخبوزات وحلويات</option>
+               </select>
+
+               <label for="password">كلمة المرور (6 أحرف على الأقل):</label>
+               <input type="password" id="password" name="password" required minlength="6">
+
+               <div class="checkbox-group">
+                  <input type="checkbox" id="terms" required>
+                  <label for="terms" style="margin:0; font-weight:normal;">أوافق على شروط الاستخدام وسياسة التوصيل</label>
+               </div>
+
+               <input type="submit" value="إتمام التسجيل" class="btn-cta">
+
+               <p class="details" style="margin-top: 1em;">أو سجّل الدخول عبر:</p>
+               <div class="social-group">
+                  <button type="button" class="social-btn" aria-label="Facebook"><i class="fa fa-facebook-square" aria-hidden="true"></i></button>
+                  <button type="button" class="social-btn" aria-label="Google"><i class="fa fa-google" aria-hidden="true"></i></button>
+                  <button type="button" class="social-btn" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></button>
+               </div>
+            </form>
+         </div>
+      </section>
+   </main>
+
+   <footer>
+      <p>
+         <a href="index.html">الرئيسية</a> |
+         <a href="products.html">الأطعمة</a> |
+         <a href="signup.html">انضم إلينا</a>
+      </p>
+      <p>جميع الحقوق محفوظة © 2026 متجر ذوّاقة للأطعمة المتنوعة</p>
+   </footer>
+
+</body>
+</html>

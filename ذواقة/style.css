@@ -1,0 +1,385 @@
+/* ================= 1. المتغيرات ودالة calc() (Lab 3 & Lab 4) ================= */
+:root {
+   --base-font-size: 100%;
+   --font-size-1: 1em;
+   --font-size-2: calc(var(--base-font-size) * 1.2);
+   --font-size-3: calc(var(--font-size-2) * 1.2);
+
+   --color-primary: #1B4332;       /* أخضر زيتوني داكن */
+   --color-primary-light: #2D6A4F; /* أخضر متوسط للتدرج */
+   --color-accent: #E07A5F;        /* برتقالي دافئ */
+   --color-accent-hover: #C85A3F;  /* برتقالي أغمق عند hover */
+   --color-bg: #FAF9F6;            /* خلفية كريمية */
+   --color-white: #FFFFFF;
+   --color-text: #2B2D42;
+   --color-muted: #6C757D;
+   --color-border: #E0E0E0;
+
+   --spacing-large: 3em;
+   --spacing-med: 1.5em;
+   --spacing-small: 0.8em;
+   --spacing-very-small: 0.4em;
+}
+
+/* ================= 2. التصفير الأساسي (Lab 4) ================= */
+html {
+   box-sizing: border-box;
+   font-size: var(--base-font-size);
+}
+*, *:before, *:after {
+   box-sizing: inherit;
+}
+body, h1, h2, h3, p, ul, li, figure, aside {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+body {
+   font-family: 'Cairo', sans-serif;
+   font-size: var(--font-size-1);
+   background-color: var(--color-bg);
+   color: var(--color-text);
+   line-height: 1.6;
+}
+
+/* ================= 3. الترويسة وشريط التنقل (Flexbox - Lab 4) ================= */
+header {
+   background-color: var(--color-primary);
+   color: var(--color-white);
+   padding: var(--spacing-small) var(--spacing-large);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+header h1 {
+   font-size: var(--font-size-3);
+   letter-spacing: 1px;
+}
+nav ul {
+   display: flex;
+   gap: var(--spacing-med);
+}
+nav a {
+   color: var(--color-white);
+   text-decoration: none;
+   font-weight: 700;
+   padding: var(--spacing-very-small) var(--spacing-small);
+   border-radius: 5px;
+   transition: background-color 0.3s;
+}
+nav a:hover, nav a.active {
+   background-color: var(--color-accent);
+}
+
+/* ================= 4. قسم الترحيب والبحث (Lab 2 & Lab 4 Test 01) ================= */
+.hero {
+   background-image: linear-gradient(rgba(27, 67, 50, 0.78), rgba(45, 106, 79, 0.78)), url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80");
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center;
+   color: var(--color-white);
+   text-align: center;
+   padding: 4em var(--spacing-med);
+}
+.hero h2 {
+   font-size: 2em;
+   margin-bottom: 0.4em;
+}
+.hero p {
+   margin-bottom: var(--spacing-med);
+}
+.search-form {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   max-width: 550px;
+   margin: 0 auto var(--spacing-med) auto;
+}
+.search-form input[type="search"] {
+   flex: 1 1 250px;
+   padding: 0.75em;
+   border: 0;
+   border-radius: 0 6px 6px 0;
+   font-size: 1em;
+}
+.search-form input[type="submit"] {
+   flex: 0 1 100px;
+   padding: 0.75em;
+   border: 0;
+   border-radius: 6px 0 0 6px;
+   background-color: var(--color-accent);
+   color: var(--color-white);
+   font-weight: bold;
+   cursor: pointer;
+   transition: background-color 0.3s;
+}
+.search-form input[type="submit"]:hover {
+   background-color: var(--color-accent-hover);
+}
+
+.btn-cta {
+   display: inline-block;
+   background-color: var(--color-accent);
+   color: var(--color-white);
+   padding: 0.7em 1.6em;
+   text-decoration: none;
+   font-weight: bold;
+   border-radius: 6px;
+   border: 0;
+   cursor: pointer;
+   transition: background-color 0.3s;
+}
+.btn-cta:hover {
+   background-color: var(--color-accent-hover);
+}
+
+/* ================= 5. تخطيط المحتوى مع القائمة الجانبية (Grid minmax - Lab 4 Test 02) ================= */
+main {
+   max-width: 1150px;
+   margin: var(--spacing-med) auto;
+   padding: 0 var(--spacing-med);
+}
+.layout-with-aside {
+   display: grid;
+   grid-template-columns: minmax(180px, 230px) auto;
+   grid-gap: var(--spacing-med);
+ }
+aside {
+   background-color: var(--color-white);
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+   padding: var(--spacing-med);
+}
+aside h3 {
+   color: var(--color-primary);
+   border-bottom: 1px solid var(--color-border);
+   padding-bottom: 0.4em;
+   margin-bottom: var(--spacing-small);
+}
+aside li {
+   margin-bottom: var(--spacing-small);
+}
+aside a {
+   color: var(--color-text);
+   text-decoration: none;
+}
+aside a:hover {
+   color: var(--color-accent);
+}
+
+/* ================= 6. العناوين والخط الفاصل (Lab 1 & Lab 2) ================= */
+.section-title {
+   text-align: center;
+   color: var(--color-primary);
+   font-size: var(--font-size-3);
+   margin: var(--spacing-med) 0;
+}
+hr {
+   border: 0;
+   border-top: 2px solid var(--color-border);
+   margin: var(--spacing-med) 0;
+}
+.details {
+   font-size: 0.9em;
+   color: var(--color-muted);
+   font-style: italic;
+}
+
+/* ================= 7. شبكة المنتجات و nth-child (Lab 2 & Lab 4) ================= */
+.products-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   grid-gap: var(--spacing-med);
+}
+.product-card {
+   background-color: var(--color-white);
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+   padding: var(--spacing-med);
+   text-align: center;
+   box-shadow: 2px 2px 6px rgba(0,0,0,0.06);
+}
+.product-card:nth-child(2) {
+   border-top: 4px solid var(--color-accent);
+}
+.product-card img {
+   width: 100%;
+   height: 170px;
+   object-fit: cover;
+   border-radius: 6px;
+   display: block;
+}
+.product-card figcaption {
+   margin-top: var(--spacing-small);
+}
+.product-card h3 a {
+   color: var(--color-primary);
+   text-decoration: none;
+}
+.product-card h3 a:hover {
+   color: var(--color-accent);
+}
+.price {
+   display: block;
+   font-size: var(--font-size-2);
+   font-weight: bold;
+   color: var(--color-accent);
+   margin: 0.5em 0;
+}
+.badge {
+   display: inline-block;
+   font-size: 12px;
+   text-transform: uppercase;
+   letter-spacing: 2px;
+   background-color: var(--color-primary);
+   color: var(--color-white);
+   padding: 2px 10px;
+   border-radius: 12px;
+   margin-bottom: 0.5em;
+}
+
+/* ================= 8. الجدول (Tables - Lab 3 Test 01) ================= */
+table {
+   width: 100%;
+   border-collapse: collapse;
+   background-color: var(--color-white);
+   margin: var(--spacing-med) 0;
+}
+th {
+   background-color: var(--color-primary);
+   color: var(--color-white);
+   font-size: 0.95em;
+   height: 45px;
+   padding: 12px 0;
+   text-align: right;
+}
+td {
+   padding: 12px 0;
+   border-bottom: solid 2px #EDEDED;
+}
+th:first-child, td:first-child {
+   padding-right: 24px;
+}
+.meal-col {
+   width: 35%;
+   font-weight: bold;
+}
+
+/* ================= 9. صفحة التسجيل (Grid + Flex Column - Lab 3 & Lab 4 Test 03) ================= */
+.signup-container {
+   display: grid;
+   grid-template-columns: 1fr 1.2fr;
+   background-color: var(--color-white);
+   border-radius: 10px;
+   overflow: hidden;
+   box-shadow: 2px 2px 10px rgba(0,0,0,0.08);
+}
+.plan-side {
+   background: linear-gradient(var(--color-primary), var(--color-primary-light));
+   color: var(--color-white);
+   padding: var(--spacing-large);
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+}
+.plan-option {
+   border: solid 1px rgba(255,255,255,0.4);
+   margin-top: var(--spacing-small);
+   height: calc(var(--spacing-small) * 3.5);
+   padding: var(--spacing-small);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   border-radius: 5px;
+}
+.form-side {
+   padding: var(--spacing-large);
+}
+.form-side form {
+   display: flex;
+   flex-direction: column;
+}
+.form-side label {
+   margin-top: var(--spacing-small);
+   font-weight: bold;
+   color: var(--color-primary);
+}
+.form-side input, .form-side select {
+   flex: 1 1 40px;
+   padding: var(--spacing-small);
+   margin-top: 0.3em;
+ border: 1px solid var(--color-border);
+   border-radius: 5px;
+}
+.checkbox-group {
+   margin: var(--spacing-med) 0;
+   display: flex;
+   align-items: center;
+   gap: 0.5em;
+}
+.social-group {
+   margin-top: var(--spacing-med);
+   display: flex;
+   gap: var(--spacing-small);
+}
+.social-btn {
+   background-color: transparent;
+   color: var(--color-primary);
+   border: solid 1px var(--color-primary);
+   border-radius: 5px;
+   padding: var(--spacing-very-small);
+   width: 30%;
+   font-size: var(--font-size-2);
+   cursor: pointer;
+}
+.social-btn:hover {
+   border-color: var(--color-accent);
+   color: var(--color-accent);
+}
+
+/* ================= 10. الروابط والتذييل (Footer - Lab 1) ================= */
+.top-link {
+   display: inline-block;
+   margin-top: var(--spacing-small);
+   color: var(--color-primary);
+   font-weight: bold;
+   text-decoration: none;
+}
+footer {
+   background-color: var(--color-primary);
+   color: var(--color-white);
+   text-align: center;
+   padding: var(--spacing-med);
+   margin-top: var(--spacing-large);
+}
+footer a {
+   color: var(--color-white);
+   margin: 0 0.5em;
+   text-decoration: none;
+}
+
+/* ================= 11. التصميم المتجاوب (Media Query - Lab 4 Test 03) ================= */
+@media only screen and (max-width: 1024px) {
+   :root {
+      --base-font-size: 105%;
+   }
+   .layout-with-aside {
+      grid-template-columns: 1fr;
+   }
+   .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+   }
+   .signup-container {
+      grid-template-columns: 1fr;
+   }
+}
+
+@media only screen and (max-width: 600px) {
+   header {
+      flex-direction: column;
+      gap: var(--spacing-small);
+   }
+   .products-grid {
+      grid-template-columns: 1fr;
+   }
+}
